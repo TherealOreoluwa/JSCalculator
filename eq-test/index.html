@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emotional Intelligence Assessment</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════ WELCOME SCREEN ═══════════ -->
+  <section id="welcome" class="screen active">
+    <div class="welcome-container">
+      <div class="brand-icon">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" stroke="url(#grad)" stroke-width="3"/>
+          <path d="M25 45 C25 35, 32 28, 40 28 C48 28, 55 35, 55 45 C55 55, 48 60, 40 60 C32 60, 25 55, 25 45Z" fill="url(#grad)" opacity="0.15"/>
+          <path d="M33 42 Q40 52 47 42" stroke="url(#grad)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <circle cx="33" cy="36" r="2.5" fill="url(#grad)"/>
+          <circle cx="47" cy="36" r="2.5" fill="url(#grad)"/>
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="80" y2="80">
+              <stop offset="0%" stop-color="#6C63FF"/>
+              <stop offset="100%" stop-color="#FF6584"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="welcome-title">Emotional Intelligence<br/><span>Assessment</span></h1>
+      <p class="welcome-subtitle">Discover your emotional strengths and areas for growth through this comprehensive EQ evaluation.</p>
+      <div class="welcome-features">
+        <div class="feature">
+          <div class="feature-icon">⏱</div>
+          <div class="feature-text">
+            <strong>Quick &amp; Insightful</strong>
+            <span>Takes about 10 minutes</span>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">📊</div>
+          <div class="feature-text">
+            <strong>Instant Results</strong>
+            <span>Detailed breakdown on completion</span>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🔒</div>
+          <div class="feature-text">
+            <strong>Completely Private</strong>
+            <span>Your answers stay with you</span>
+          </div>
+        </div>
+      </div>
+      <button id="startBtn" class="btn-primary">Begin Assessment</button>
+      <p class="welcome-note">Answer honestly — there are no right or wrong answers.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ TEST SCREEN ═══════════ -->
+  <section id="test" class="screen">
+    <div class="test-container">
+      <header class="test-header">
+        <div class="progress-info">
+          <span id="questionCounter">Question 1 of 20</span>
+          <span id="categoryLabel" class="category-badge">Self-Awareness</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </header>
+
+      <div class="question-area">
+        <h2 id="questionText" class="question-text">Loading question...</h2>
+        <div id="optionsContainer" class="options-container">
+          <!-- Options rendered by JS -->
+        </div>
+      </div>
+
+      <footer class="test-footer">
+        <button id="prevBtn" class="btn-secondary" disabled>← Previous</button>
+        <button id="nextBtn" class="btn-primary" disabled>Next →</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ═══════════ RESULTS SCREEN ═══════════ -->
+  <section id="results" class="screen">
+    <div class="results-container">
+      <div class="results-header">
+        <h1>Your EQ Results</h1>
+        <p class="results-subtitle">Here's a detailed breakdown of your emotional intelligence profile</p>
+      </div>
+
+      <div class="overall-score-card">
+        <div class="score-circle-wrapper">
+          <svg class="score-circle" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="88" stroke="#e8e8ef" stroke-width="10" fill="none"/>
+            <circle id="scoreArc" cx="100" cy="100" r="88" stroke="url(#scoreGrad)" stroke-width="10" fill="none"
+                    stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"
+                    transform="rotate(-90 100 100)"/>
+            <defs>
+              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6C63FF"/>
+                <stop offset="100%" stop-color="#FF6584"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-number">
+            <span id="overallScore">0</span>
+            <small>/ 100</small>
+          </div>
+        </div>
+        <div class="score-meta">
+          <h2 id="scoreLabel">Calculating...</h2>
+          <p id="scoreDescription">Your overall emotional intelligence score.</p>
+        </div>
+      </div>
+
+      <div class="category-results" id="categoryResults">
+        <!-- Category cards rendered by JS -->
+      </div>
+
+      <div class="results-insights" id="insightsArea">
+        <!-- Insights rendered by JS -->
+      </div>
+
+      <div class="results-actions">
+        <button id="retakeBtn" class="btn-primary">Retake Assessment</button>
+        <button id="shareBtn" class="btn-secondary">Share Results</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="eq-data.js"></script>
+  <script src="eq-engine.js"></script>
+  <script src="eq-app.js"></script>
+</body>
+</html>
