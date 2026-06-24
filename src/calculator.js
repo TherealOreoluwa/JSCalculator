@@ -16,6 +16,12 @@ class Calculator {
     this.firstOperand = null;
     this.operator = null;
     this.waitingForSecondOperand = false;
+    this.justEvaluated = false;
+  }
+
+  /** True when the display shows a non-numeric error string. */
+  get isError() {
+    return this.displayValue === 'Error';
   }
 
   /**
@@ -23,6 +29,11 @@ class Calculator {
    * If we are waiting for a second operand the display is replaced.
    */
   inputDigit(digit) {
+    if (this.isError || this.justEvaluated) {
+      this.displayValue = String(digit);
+      this.justEvaluated = false;
+      return;
+    }
     if (this.waitingForSecondOperand) {
       this.displayValue = String(digit);
       this.waitingForSecondOperand = false;
@@ -37,6 +48,11 @@ class Calculator {
    * A decimal is only added when one is not already present.
    */
   inputDecimal() {
+    if (this.isError || this.justEvaluated) {
+      this.displayValue = '0.';
+      this.justEvaluated = false;
+      return;
+    }
     if (this.waitingForSecondOperand) {
       this.displayValue = '0.';
       this.waitingForSecondOperand = false;
@@ -51,7 +67,8 @@ class Calculator {
    * Toggle the sign of the current display value (positive ↔ negative).
    */
   toggleSign() {
-    if (this.displayValue === '0') return;
+    if (this.isError || this.displayValue === '0') return;
+    this.justEvaluated = false;
     this.displayValue = String(-parseFloat(this.displayValue));
   }
 
@@ -59,6 +76,8 @@ class Calculator {
    * Convert the current display value to a percentage (÷ 100).
    */
   inputPercent() {
+    if (this.isError) return;
+    this.justEvaluated = false;
     const value = parseFloat(this.displayValue);
     this.displayValue = String(value / 100);
   }
@@ -70,6 +89,7 @@ class Calculator {
    * (chained calculation), and the result becomes the new first operand.
    */
   handleOperator(nextOperator) {
+    this.justEvaluated = false;
     const inputValue = parseFloat(this.displayValue);
 
     if (this.operator && this.waitingForSecondOperand) {
@@ -111,6 +131,7 @@ class Calculator {
     this.firstOperand = null;
     this.operator = null;
     this.waitingForSecondOperand = false;
+    this.justEvaluated = true;
   }
 
   // ── static helpers ────────────────────────────────────────────────

@@ -25,6 +25,14 @@ describe('Calculator', () => {
     it('is not waiting for a second operand', () => {
       expect(calc.waitingForSecondOperand).toBe(false);
     });
+
+    it('has justEvaluated set to false', () => {
+      expect(calc.justEvaluated).toBe(false);
+    });
+
+    it('isError returns false', () => {
+      expect(calc.isError).toBe(false);
+    });
   });
 
   describe('reset()', () => {
@@ -384,9 +392,6 @@ describe('Calculator', () => {
       calc.handleOperator('+');
       calc.inputDigit('3');
       calc.evaluate();
-      // After equals the display still shows result; digits append to it
-      // until a new operator is pressed. This matches pocket-calculator UX.
-      calc.reset();
       calc.inputDigit('9');
       expect(calc.displayValue).toBe('9');
     });
@@ -416,6 +421,15 @@ describe('Calculator', () => {
       expect(calc.displayValue).toBe('7');
     });
 
+    it('decimal after equals starts fresh "0."', () => {
+      calc.inputDigit('5');
+      calc.handleOperator('+');
+      calc.inputDigit('3');
+      calc.evaluate();
+      calc.inputDecimal();
+      expect(calc.displayValue).toBe('0.');
+    });
+
     it('multiple resets keep calculator functional', () => {
       calc.inputDigit('5');
       calc.reset();
@@ -443,6 +457,100 @@ describe('Calculator', () => {
       calc.inputDigit('9');
       calc.evaluate();
       expect(calc.displayValue).toBe('999998000001');
+    });
+  });
+
+  // ── Error state recovery ──────────────────────────────────────────
+
+  describe('Error state recovery', () => {
+    beforeEach(() => {
+      // Put calculator into Error state via division by zero
+      calc.inputDigit('5');
+      calc.handleOperator('/');
+      calc.inputDigit('0');
+      calc.evaluate();
+      expect(calc.displayValue).toBe('Error');
+    });
+
+    it('isError returns true after division by zero', () => {
+      expect(calc.isError).toBe(true);
+    });
+
+    it('inputDigit replaces Error with the new digit', () => {
+      calc.inputDigit('7');
+      expect(calc.displayValue).toBe('7');
+      expect(calc.isError).toBe(false);
+    });
+
+    it('inputDecimal replaces Error with "0."', () => {
+      calc.inputDecimal();
+      expect(calc.displayValue).toBe('0.');
+    });
+
+    it('toggleSign is a no-op during Error', () => {
+      calc.toggleSign();
+      expect(calc.displayValue).toBe('Error');
+    });
+
+    it('inputPercent is a no-op during Error', () => {
+      calc.inputPercent();
+      expect(calc.displayValue).toBe('Error');
+    });
+
+    it('reset clears Error state', () => {
+      calc.reset();
+      expect(calc.displayValue).toBe('0');
+      expect(calc.isError).toBe(false);
+    });
+
+    it('can perform a full calculation after recovering from Error', () => {
+      calc.inputDigit('3');
+      calc.handleOperator('+');
+      calc.inputDigit('4');
+      calc.evaluate();
+      expect(calc.displayValue).toBe('7');
+    });
+  });
+
+  // ── justEvaluated (auto-reset after =) ────────────────────────────
+
+  describe('justEvaluated (auto-reset after =)', () => {
+    beforeEach(() => {
+      calc.inputDigit('2');
+      calc.handleOperator('+');
+      calc.inputDigit('3');
+      calc.evaluate();
+      expect(calc.displayValue).toBe('5');
+      expect(calc.justEvaluated).toBe(true);
+    });
+
+    it('typing a digit after = starts a fresh number', () => {
+      calc.inputDigit('9');
+      expect(calc.displayValue).toBe('9');
+    });
+
+    it('typing decimal after = starts fresh "0."', () => {
+      calc.inputDecimal();
+      expect(calc.displayValue).toBe('0.');
+    });
+
+    it('toggleSign after = works on the result', () => {
+      calc.toggleSign();
+      expect(calc.displayValue).toBe('-5');
+      expect(calc.justEvaluated).toBe(false);
+    });
+
+    it('inputPercent after = works on the result', () => {
+      calc.inputPercent();
+      expect(calc.displayValue).toBe('0.05');
+      expect(calc.justEvaluated).toBe(false);
+    });
+
+    it('pressing operator after = uses result as first operand', () => {
+      calc.handleOperator('*');
+      calc.inputDigit('2');
+      calc.evaluate();
+      expect(calc.displayValue).toBe('10');
     });
   });
 });
