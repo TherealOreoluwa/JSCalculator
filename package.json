@@ -1,0 +1,29 @@
+{
+  "name": "jscalculator",
+  "version": "1.0.0",
+  "description": "A simple calculator built with HTML, CSS & JavaScript",
+  "scripts": {
+    "test": "jest --coverage",
+    "test:watch": "jest --watchAll"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "projects": [
+      {
+        "displayName": "unit",
+        "testMatch": ["<rootDir>/tests/calculator.test.js"]
+      },
+      {
+        "displayName": "integration",
+        "testEnvironment": "jsdom",
+        "testMatch": ["<rootDir>/tests/app.test.js"]
+      }
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ]
+  }
+}
